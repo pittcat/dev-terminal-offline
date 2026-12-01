@@ -10,7 +10,7 @@ plugins:
     kind: zsh
     version: 0.8.0
     repository: https://github.com/zsh-users/zsh-syntax-highlighting.git
-    commit: b1379f1ee96b1fe25701c9418c75f81eaabdab56
+    commit: db085e4661f6aafd24e5acb5b2e17e4dd5dddf3e
     license: BSD-3-Clause
   - name: zsh-completions
     kind: zsh
@@ -22,7 +22,13 @@ plugins:
     kind: zsh
     version: 1.20.0
     repository: https://github.com/romkatv/powerlevel10k.git
-    commit: ff0311157d6b24fea21aa70699783f362b0f554f
+    commit: 35833ea15f14b71dbcebc7e54c104d8d56ca5268
+    license: MIT
+  - name: fzf
+    kind: fzf
+    version: 0.65.2
+    repository: https://github.com/junegunn/fzf.git
+    commit: 416aff86e9d550d0a34af9d3cc12dfede25354c3
     license: MIT
   - name: kickstart.nvim
     kind: nvim-config

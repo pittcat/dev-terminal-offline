@@ -18,6 +18,15 @@ components:
     prefix: ""
     binary: ""
     license: Zsh
+  - name: gitstatusd
+    version: 1.5.4
+    asset: gitstatusd-linux-x86_64.tar.gz
+    url: https://github.com/romkatv/gitstatus/releases/download/v1.5.4/gitstatusd-linux-x86_64.tar.gz
+    sha256: 9633816e7832109e530c9e2532b11a1edae08136d63aa7e40246c0339b7db304
+    kind: tar.gz
+    prefix: ""
+    binary: gitstatusd-linux-x86_64
+    license: GPL-3.0-or-later
   - name: nvim
     version: 0.11.5
     asset: nvim-linux-x86_64.tar.gz

@@ -26,6 +26,7 @@ while IFS=$'\t' read -r name version asset url expected kind prefix binary; do
   case "$kind" in
     deb) dpkg-deb -x "$archive" "$destination" ;;
     tar.gz) tar -xzf "$archive" -C "$destination" --no-same-owner --no-same-permissions ;;
+    binary) cp -a "$archive" "$destination/$binary"; chmod 0755 "$destination/$binary" ;;
     *) printf 'unsupported archive kind: %s\n' "$kind" >&2; exit 1 ;;
   esac
   printf 'prepared %-12s %s\n' "$name" "$version"
@@ -35,9 +36,10 @@ cp -a "$EXTRACT_DIR/nvim/nvim-linux-x86_64/bin/nvim" "$WORK/bin/nvim"
 cp -a "$EXTRACT_DIR/nvim/nvim-linux-x86_64/lib/nvim" "$WORK/lib/nvim"
 cp -a "$EXTRACT_DIR/nvim/nvim-linux-x86_64/share/nvim" "$WORK/share/nvim"
 cp -a "$EXTRACT_DIR/zsh/bin/zsh" "$WORK/bin/zsh"
+cp -a "$EXTRACT_DIR/gitstatusd/gitstatusd-linux-x86_64" "$WORK/bin/gitstatusd"
 
 zsh_modules="$EXTRACT_DIR/zsh/usr/lib/x86_64-linux-gnu/zsh/5.8.1/zsh"
-modules=(complete.so complist.so computil.so compctl.so zle.so zutil.so parameter.so zleparameter.so datetime.so stat.so files.so system.so langinfo.so terminfo.so cap.so nearcolor.so mapfile.so mathfunc.so regex.so zselect.so sched.so zpty.so zprof.so attr.so clone.so rlimits.so newuser.so param/private.so)
+modules=(complete.so complist.so computil.so compctl.so zle.so zutil.so parameter.so zleparameter.so datetime.so stat.so files.so system.so langinfo.so terminfo.so termcap.so cap.so nearcolor.so mapfile.so mathfunc.so regex.so zselect.so sched.so zpty.so zprof.so attr.so clone.so rlimits.so newuser.so net/socket.so param/private.so)
 for module in "${modules[@]}"; do
   mkdir -p "$WORK/lib/zsh/5.8.1/zsh/$(dirname -- "$module")"
   cp -a "$zsh_modules/$module" "$WORK/lib/zsh/5.8.1/zsh/$module"
