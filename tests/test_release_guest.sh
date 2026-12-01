@@ -11,7 +11,6 @@ OPT="$HOME/.local/opt/dev-terminal"
 BIN="$HOME/.local/bin"
 CONFIG="$HOME/.config/dev-terminal"
 STATE="$HOME/.local/state/dev-terminal"
-ARCHIVE="dev-terminal-offline-v1.0.0-linux-x86_64.tar.gz"
 fail() { printf 'release guest test error: %s\n' "$*" >&2; exit 1; }
 expect_fail() {
   local name=$1
@@ -20,8 +19,17 @@ expect_fail() {
 }
 
 cd /release
+if [[ -n ${DEV_TERMINAL_EXPECTED_PACKAGE_VERSION:-} ]]; then
+  ARCHIVE=$(printf '%s\n' "dev-terminal-offline-v${DEV_TERMINAL_EXPECTED_PACKAGE_VERSION}-"*.tar.gz)
+else
+  ARCHIVE=$(printf '%s\n' dev-terminal-offline-v*-linux-x86_64.tar.gz)
+fi
+[[ -f $ARCHIVE && $ARCHIVE != *' '* && $ARCHIVE != *$'\n'* ]] || fail "cannot identify a single release archive: $ARCHIVE"
 sha256sum --quiet -c SHA256SUMS
 tar -xzf "$ARCHIVE" -C "$HOME"
+# shellcheck source=/dev/null
+source "$PACKAGE/versions.env"
+PACKAGE_VERSION="v$DEV_TERMINAL_VERSION"
 mkdir -p "$HOME/.config/nvim" "$BIN"
 printf '# user zsh sentinel\n' > "$HOME/.zshrc"
 printf '# user bash sentinel\n' > "$HOME/.bashrc"
@@ -30,10 +38,10 @@ user_hashes=$(sha256sum "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.config/nvim/init.
 
 cd "$PACKAGE"
 ./install.sh
-[[ $(readlink "$OPT/current") == v1.0.0 ]]
+[[ $(readlink "$OPT/current") == "$PACKAGE_VERSION" ]]
 "$BIN/dev-terminal-check"
 ./install.sh
-[[ $(readlink "$OPT/current") == v1.0.0 ]]
+[[ $(readlink "$OPT/current") == "$PACKAGE_VERSION" ]]
 [[ $("$BIN/devfzf" --version) == 0.65.2* ]]
 "$OPT/current/runtime/bin/rg" --version >/dev/null
 "$OPT/current/runtime/bin/fd" --version >/dev/null
@@ -72,10 +80,10 @@ expect_fail missing-dependency env HOME="$HOME/missing-dependency-home" PATH="$M
 [[ $(<"$HOME/missing-dependency.out") == *'required system command is missing: ldd'* ]]
 
 EXISTING_HOME="$HOME/existing-home"
-mkdir -p "$EXISTING_HOME/.local/opt/dev-terminal/v1.0.0" "$EXISTING_HOME/.local/bin"
-printf 'preserve\n' > "$EXISTING_HOME/.local/opt/dev-terminal/v1.0.0/sentinel"
+mkdir -p "$EXISTING_HOME/.local/opt/dev-terminal/$PACKAGE_VERSION" "$EXISTING_HOME/.local/bin"
+printf 'preserve\n' > "$EXISTING_HOME/.local/opt/dev-terminal/$PACKAGE_VERSION/sentinel"
 expect_fail existing-directory env HOME="$EXISTING_HOME" "$PACKAGE/install.sh"
-[[ $(<"$EXISTING_HOME/.local/opt/dev-terminal/v1.0.0/sentinel") == preserve ]]
+[[ $(<"$EXISTING_HOME/.local/opt/dev-terminal/$PACKAGE_VERSION/sentinel") == preserve ]]
 [[ ! -e $EXISTING_HOME/.local/opt/dev-terminal/current ]]
 
 MV_WRAPPER="$HOME/mv-wrapper"
@@ -95,29 +103,29 @@ INTERRUPTED_HOME="$HOME/interrupted-home"
 mkdir -p "$INTERRUPTED_HOME/.local/bin"
 expect_fail interrupted-install env HOME="$INTERRUPTED_HOME" PATH="$MV_WRAPPER:/usr/bin:/bin" "$PACKAGE/install.sh"
 [[ ! -e $INTERRUPTED_HOME/.local/opt/dev-terminal/current ]]
-[[ ! -e $INTERRUPTED_HOME/.local/opt/dev-terminal/v1.0.0 ]]
+[[ ! -e $INTERRUPTED_HOME/.local/opt/dev-terminal/$PACKAGE_VERSION ]]
 [[ ! -e $INTERRUPTED_HOME/.local/bin/devzsh && ! -L $INTERRUPTED_HOME/.local/bin/devzsh ]]
 
 cp -a "$PACKAGE" "$HOME/upgrade"
-sed -i 's/^DEV_TERMINAL_VERSION=.*/DEV_TERMINAL_VERSION=1.1.0/' "$HOME/upgrade/versions.env"
+sed -i 's/^DEV_TERMINAL_VERSION=.*/DEV_TERMINAL_VERSION=999.0.0/' "$HOME/upgrade/versions.env"
 rm "$HOME/upgrade/SHA256SUMS"
 config_hash=$(sha256sum "$CONFIG/nvim/init.lua")
 expect_fail interrupted-upgrade env PATH="$MV_WRAPPER:/usr/bin:/bin" "$HOME/upgrade/upgrade.sh"
-[[ $(readlink "$OPT/current") == v1.0.0 ]]
-[[ ! -e $OPT/v1.1.0 ]]
+[[ $(readlink "$OPT/current") == "$PACKAGE_VERSION" ]]
+[[ ! -e $OPT/v999.0.0 ]]
 [[ $config_hash == "$(sha256sum "$CONFIG/nvim/init.lua")" ]]
 mv "$HOME/upgrade/runtime/bin/nvim" "$HOME/upgrade/runtime/bin/nvim.saved"
 expect_fail damaged-upgrade "$HOME/upgrade/upgrade.sh"
-[[ $(readlink "$OPT/current") == v1.0.0 ]]
+[[ $(readlink "$OPT/current") == "$PACKAGE_VERSION" ]]
 mv "$HOME/upgrade/runtime/bin/nvim.saved" "$HOME/upgrade/runtime/bin/nvim"
 "$HOME/upgrade/upgrade.sh"
-[[ $(readlink "$OPT/current") == v1.1.0 ]]
+[[ $(readlink "$OPT/current") == v999.0.0 ]]
 "$BIN/dev-terminal-check"
 
 mkdir -p "$STATE/zsh"
 printf 'persistent-history-sentinel\n' > "$STATE/zsh/history"
 "$HOME/upgrade/uninstall.sh"
-[[ ! -e $OPT/current && ! -e $OPT/v1.0.0 && ! -e $OPT/v1.1.0 ]]
+[[ ! -e $OPT/current && ! -e $OPT/$PACKAGE_VERSION && ! -e $OPT/v999.0.0 ]]
 [[ $(<"$STATE/zsh/history") == persistent-history-sentinel ]]
 "$PACKAGE/install.sh"
 "$BIN/dev-terminal-check"

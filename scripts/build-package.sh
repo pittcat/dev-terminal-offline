@@ -55,7 +55,11 @@ copy_license "$BUILD_ROOT/extracted/bat/bat-v0.25.0-x86_64-unknown-linux-musl/LI
 copy_license "$BUILD_ROOT/extracted/zoxide/LICENSE" component-zoxide.txt
 
 while IFS=$'\t' read -r name kind; do
-  copy_first_license "$ROOT/.cache/plugins/$name" "plugin-$name.txt"
+  if [[ $name == vim-surround ]]; then
+    copy_license "$ROOT/licenses/upstream/vim-surround-LICENSE.txt" "plugin-$name.txt"
+  else
+    copy_first_license "$ROOT/.cache/plugins/$name" "plugin-$name.txt"
+  fi
 done < <(python3 "$ROOT/scripts/lib/manifest.py" plugins tsv name kind)
 
 declare -A parser_seen=()

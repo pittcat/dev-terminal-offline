@@ -11,5 +11,8 @@
   "nvim-treesitter": { "commit": "cf12346a3414fa1b06af75c79faebe7f76df080a" },
   "oil.nvim": { "commit": "d3733d933833a0e59b813ecec99341527adf0c28" },
   "plenary.nvim": { "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
-  "telescope.nvim": { "commit": "a0bbec21143c7bc5f8bb02e0005fa0b982edc026" }
+  "telescope.nvim": { "commit": "a0bbec21143c7bc5f8bb02e0005fa0b982edc026" },
+  "vim-better-default": { "commit": "c4dd0e6f521b2f84784d09243e06f3c1dd36228f" },
+  "vim-surround": { "commit": "3d188ed2113431cf8dac77be61b842acb64433d9" },
+  "which-key.nvim": { "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
 }

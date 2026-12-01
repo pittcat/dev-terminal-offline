@@ -34,6 +34,9 @@ while IFS=$'\t' read -r name kind commit; do
   fi
   mkdir -p "$destination"
   git -C "$source" archive "$commit" | tar -x -C "$destination"
+  if [[ $kind == nvim && $name == vim-better-default ]]; then
+    (cd "$destination" && git apply "$ROOT/scripts/patches/vim-better-default-neovim.patch")
+  fi
 done <<< "$records"
 
 [[ -d "$ROOT/build/cache/nvim/parser" ]] || { printf 'missing prebuilt parsers; run scripts/build-parsers.sh\n' >&2; exit 1; }

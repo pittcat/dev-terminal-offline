@@ -9,7 +9,8 @@ function M.check()
   end
 
   local plugins = { 'lazy.nvim', 'nvim-lspconfig', 'nvim-cmp', 'cmp-nvim-lsp', 'cmp-buffer', 'cmp-path',
-    'nvim-treesitter', 'telescope.nvim', 'plenary.nvim', 'gitsigns.nvim', 'lualine.nvim', 'nvim-autopairs', 'oil.nvim' }
+    'nvim-treesitter', 'telescope.nvim', 'plenary.nvim', 'gitsigns.nvim', 'lualine.nvim', 'nvim-autopairs', 'oil.nvim',
+    'vim-better-default', 'vim-surround', 'which-key.nvim' }
   for _, name in ipairs(plugins) do
     local path = vim.g.devterminal_plugin_root .. '/' .. name
     if vim.uv.fs_stat(path) then

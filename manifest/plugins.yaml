@@ -114,3 +114,21 @@ plugins:
     repository: https://github.com/stevearc/oil.nvim.git
     commit: d3733d933833a0e59b813ecec99341527adf0c28
     license: MIT
+  - name: vim-better-default
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/pittcat/vim-better-default.git
+    commit: c4dd0e6f521b2f84784d09243e06f3c1dd36228f
+    license: MIT
+  - name: which-key.nvim
+    kind: nvim
+    version: post-3.17.0+pinned-2026-12-01
+    repository: https://github.com/folke/which-key.nvim.git
+    commit: 3aab2147e74890957785941f0c1ad87d0a44c15a
+    license: Apache-2.0
+  - name: vim-surround
+    kind: nvim
+    version: post-2.2+pinned-2026-12-01
+    repository: https://github.com/tpope/vim-surround.git
+    commit: 3d188ed2113431cf8dac77be61b842acb64433d9
+    license: Vim

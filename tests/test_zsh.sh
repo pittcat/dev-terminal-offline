@@ -44,6 +44,12 @@ probe='
   (( $+functions[_zsh_autosuggest_start] )) || return 6
   (( $+functions[p10k] )) || return 7
   (( $+functions[z] )) || return 8
+  (( $+functions[zi] )) || return 20
+  zoxide add "$HOME/repository" || return 21
+  [[ $(zoxide query repository) == "$HOME/repository" ]] || return 22
+  cd "$HOME" || return 23
+  z repository || return 24
+  [[ $PWD == "$HOME/repository" ]] || return 25
   [[ ${ZSH_HIGHLIGHT_HIGHLIGHTERS[1]} == main ]] || return 9
   [[ $(bindkey "^R") == *fzf-history-widget* ]] || return 10
   [[ $(bindkey "^T") == *fzf-file-widget* ]] || return 11

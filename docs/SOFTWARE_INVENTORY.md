@@ -31,7 +31,10 @@
 ## Neovim 插件与 Treesitter
 
 - Kickstart.nvim 固定为 `cd7adee3cebd9cc915bbe69db5472b7da479e001`（2026-05-05，最后一个 lazy.nvim 配置修订）。当前上游 main 已改用 `vim.pack`，本项目为保持明确的本地插件路径与禁用自动安装，使用锁定的 lazy 版作为配置基础。
-- lazy.nvim 及 12 个运行插件的仓库、提交和许可证完整记录在 `manifest/plugins.yaml`；`configs/nvim/lazy-lock.json` 与清单一一对应。构建时通过 `git archive` 导出固定提交，插件目录不包含 `.git`，lazy 的 `install.missing`、`checker` 和 `change_detection` 均关闭。
+- lazy.nvim 及 15 个运行插件的仓库、提交和许可证完整记录在 `manifest/plugins.yaml`；`configs/nvim/lazy-lock.json` 与清单一一对应。构建时通过 `git archive` 导出固定提交，插件目录不包含 `.git`，lazy 的 `install.missing`、`checker` 和 `change_detection` 均关闭。
+- vim-better-default 固定为用户指定的 `pittcat/vim-better-default` 提交 `c4dd0e6f521b2f84784d09243e06f3c1dd36228f`。该提交在 Neovim 0.11 下会因已移除的 `termencoding` 选项报错，构建时应用 `scripts/patches/vim-better-default-neovim.patch` 中的最小兼容补丁；除此之外不从上游主线摘取其他改动。
+- which-key.nvim 固定为 `3aab2147e74890957785941f0c1ad87d0a44c15a`（v3.17.0 之后 8 个上游提交，要求 Neovim 0.9.4 或更高），使用 Apache-2.0 许可证。项目配置禁用映射图标并改用纯文本按键标签，以适配无 Nerd Font 终端。
+- vim-surround 固定为 `3d188ed2113431cf8dac77be61b842acb64433d9`（v2.2 之后 6 个上游提交）。上游 README 声明其按 Vim 许可证分发但仓库没有独立 LICENSE 文件，发布包使用 `licenses/upstream/vim-surround-LICENSE.txt` 中的声明与 Vim 许可证文本。
 - `nvim-treesitter` 固定为兼容 Neovim 0.11 的 master 提交 `cf12346a3414fa1b06af75c79faebe7f76df080a`。其 main 分支要求 Neovim 0.12，不适用于本 Runtime。
 - parser 固定修订直接取自上述 nvim-treesitter 的 `lockfile.json`，记录于 `manifest/parsers.yaml`。构建机只使用 C 编译器编译仓库内已生成的 `parser.c` 与扫描器，不需要 npm、tree-sitter CLI 或目标机编译器。
 
@@ -55,7 +58,7 @@ Git 不作为安装依赖捆绑。Powerlevel10k 的仓库状态和 Gitsigns 使�
 
 ## LSP 支持边界
 
-第一版只提供 `nvim-lspconfig` 配置，不内置语言服务器。仅当目标机已经存在对应可执行文件时才启用 clangd、rust-analyzer、basedpyright/pyright、lua-language-server、bash-language-server 或 cmake-language-server；缺失时不会尝试下载，也不标记为完整 LSP 支持。补全在语言服务器缺失时仍可使用 buffer 与 path 源。
+本项目只提供 `nvim-lspconfig` 配置，不内置语言服务器。仅当目标机已经存在对应可执行文件时才启用 clangd、rust-analyzer、basedpyright/pyright、lua-language-server、bash-language-server 或 cmake-language-server；缺失时不会尝试下载，也不标记为完整 LSP 支持。补全在语言服务器缺失时仍可使用 buffer 与 path 源。
 
 ## 动态依赖审计
 

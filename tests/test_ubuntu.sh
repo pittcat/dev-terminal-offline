@@ -25,6 +25,7 @@ env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$ROOT/.cache/test-tools/root/usr/lib/
   "$PROOT" -R "$ROOTFS" -b "$ROOT:/src" -b "$ROOT/release:/release" -w /home/test \
   /usr/bin/env -i HOME=/home/test USER=test LOGNAME=test \
   PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TERM=xterm-256color LC_ALL=C DEV_TERMINAL_NO_STRACE=1 \
+  DEV_TERMINAL_EXPECTED_PACKAGE_VERSION="$DEV_TERMINAL_VERSION" \
   http_proxy=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1 \
   HTTP_PROXY=http://127.0.0.1:1 HTTPS_PROXY=http://127.0.0.1:1 \
   /bin/bash --noprofile --norc /src/tests/test_release_guest.sh "$VERSION" 2>&1 | tee "$LOG"

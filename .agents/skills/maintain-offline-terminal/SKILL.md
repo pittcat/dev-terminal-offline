@@ -51,7 +51,7 @@ parser 的 commit 必须来自当前固定的 `nvim-treesitter` 对应 lockfile�
 
 Runtime 组件许可证在 `scripts/build-package.sh` 中是显式 `copy_license`，新增、改名或移除时同步这里的来源路径和 `scripts/verify-package.sh` 的必需许可证集合。插件与 parser 许可证按 manifest 自动复制，但源仓库缺少常见 LICENSE/COPYING 文件时构建会失败，必须先解决来源或固定到包含许可证的修订。
 
-每次组件或行为变化，核对并更新：`README.md`、`docs/SOFTWARE_INVENTORY.md`、`docs/COMPATIBILITY.md`、`docs/INSTALL.md`、`docs/USAGE.md`、`docs/TROUBLESHOOTING.md`、`docs/RELEASE_NOTES.md`。改变项目范围或验收标准时同步 `DevTerminal-Offline-Development-Plan.md`。
+每次组件或行为变化，核对并更新：`README.md`、`docs/SOFTWARE_INVENTORY.md`、`docs/COMPATIBILITY.md`、`docs/INSTALL.md`、`docs/USAGE.md`、`docs/TROUBLESHOOTING.md`、`docs/RELEASE_NOTES.md`。改变项目范围或验收标准时同步 `docs/plan/DevTerminal-Offline-Development-Plan.md`。
 
 ## 查询组件与检查上游更新
 

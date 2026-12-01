@@ -19,10 +19,10 @@ proot 在访客进程留下日志进程替换时可能丢失其非零退出码�
 | 发布文件 | 外层 SHA256、压缩包、目录、权限、许可证、manifest、包内逐文件 SHA256。 |
 | 安装 | 全新普通用户、已有 Bash/Zsh/Neovim 配置、无 sudo、重复安装。 |
 | 离线 | 宿主机安装、Zsh、Neovim 首次与再次启动、插件、Treesitter 无 IP 网络系统调用；两个 rootfs 全流程在不可达代理约束下通过；两个无网卡 QEMU 访客在完全断网环境下通过完整验收。 |
-| Shell | `devzsh` 环境、Powerlevel10k、Git 状态、自动建议、语法高亮、历史持久化。 |
+| Shell | `devzsh` 环境、Powerlevel10k、Git 状态、自动建议、语法高亮、zoxide `z`/`zi` 与数据库查询、历史持久化。 |
 | fzf | Ctrl+R、Ctrl+T、Alt+C、Ctrl+G 绑定及 `devfzf` 版本。 |
 | 工具 | rg、fd、bat、zoxide、fzf 均可执行。 |
-| Neovim | 13 个运行插件、10 个 parser、语法解析与高亮查询、Telescope、Gitsigns、Oil、补全、状态栏。 |
+| Neovim | 16 个运行插件、10 个 parser、语法解析与高亮查询、Telescope、Gitsigns、Oil、补全、状态栏、vim-better-default、vim-surround 和 which-key.nvim。 |
 | 完整性 | 包文件损坏和已安装文件损坏均被 SHA256 检查拒绝。 |
 | 异常 | 无权限路径、缺少系统命令、已有安装目录、安装中断、升级中断、损坏升级。 |
 | 生命周期 | 失败回滚、正常升级、卸载后重装、历史和用户原配置保留。 |

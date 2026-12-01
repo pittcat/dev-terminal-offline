@@ -48,4 +48,36 @@ return {
   plugin('nvim-autopairs', {
     opts = { check_ts = true },
   }),
+  plugin 'vim-surround',
+  plugin('which-key.nvim', {
+    opts = {
+      icons = {
+        mappings = false,
+        rules = false,
+        keys = {
+          Up = 'Up ', Down = 'Down ', Left = 'Left ', Right = 'Right ',
+          C = 'Ctrl+', M = 'Alt+', D = 'Super+', S = 'Shift+',
+          CR = 'Enter ', Esc = 'Esc ', ScrollWheelDown = 'WheelDown ', ScrollWheelUp = 'WheelUp ',
+          NL = 'Enter ', BS = 'Backspace ', Space = 'Space ', Tab = 'Tab ',
+          F1 = 'F1 ', F2 = 'F2 ', F3 = 'F3 ', F4 = 'F4 ', F5 = 'F5 ', F6 = 'F6 ',
+          F7 = 'F7 ', F8 = 'F8 ', F9 = 'F9 ', F10 = 'F10 ', F11 = 'F11 ', F12 = 'F12 ',
+        },
+      },
+    },
+    config = function(_, opts)
+      require('which-key').setup(opts)
+      vim.keymap.set('n', '<leader>?', function() require('which-key').show { global = false } end, { desc = 'Buffer local keymaps' })
+    end,
+  }),
+  plugin('vim-better-default', {
+    config = function()
+      vim.o.showmode = false
+      vim.o.scrolloff = 10
+      vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+      local undo_dir = vim.fn.stdpath('state') .. '/undo'
+      vim.fn.mkdir(undo_dir, 'p')
+      vim.o.undodir = undo_dir .. '//'
+      vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic quickfix list' })
+    end,
+  }),
 }

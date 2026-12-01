@@ -32,6 +32,7 @@ if [[ -f $ROOT/release/TEST_REPORT.md ]]; then
   cp -- "$ROOT/release/TEST_REPORT.md" "$STAGING/release/"
 fi
 printf '%s\n' "$VERSION" > "$STAGING/usr/local/share/dev-terminal-vm-version"
+printf '%s\n' "$DEV_TERMINAL_VERSION" > "$STAGING/usr/local/share/dev-terminal-package-version"
 chmod 755 "$STAGING/usr/local/sbin/dev-terminal-vm-init"
 rm -f -- "$IMAGE" "$LOG"
 truncate -s 3G "$IMAGE"

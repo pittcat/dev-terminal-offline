@@ -1,7 +1,7 @@
 # DevTerminal Offline --- 离线便携式终端开发环境
 
 > 项目类型：Linux 开发环境离线部署工具\
-> 项目版本：v1.0.0\
+> 项目版本：v1.1.0\
 > 目标平台：Ubuntu 22.04 / 24.04 x86_64\
 > 部署方式：预构建 Runtime + 配置 + 插件 + 安装器，统一打包为 tar.gz\
 > 核心组件：Zsh + fzf + Neovim（Kickstart.nvim）\
@@ -82,7 +82,7 @@ Zsh、fzf、Neovim、插件和配置，会产生以下问题：
 内网用户只需要：
 
 ``` bash
-tar -xzf dev-terminal-offline-v1.0.0-linux-x86_64.tar.gz
+tar -xzf dev-terminal-offline-v1.1.0-linux-x86_64.tar.gz
 
 cd dev-terminal-offline
 
@@ -584,6 +584,9 @@ cache/zsh/
   lualine.nvim      状态栏
   nvim-autopairs    自动括号
   oil.nvim          文件浏览
+  vim-better-default 通用默认设置与基础键位
+  vim-surround      周围符号编辑
+  which-key.nvim    键位提示
 
 插件之间的依赖必须完整记录，不能只打包顶层插件。
 

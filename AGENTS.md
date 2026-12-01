@@ -14,7 +14,7 @@ DevTerminal Offline builds a fixed-version, relocatable terminal environment for
 
 The implementation is primarily Bash, standard-library Python, and Lua. The architectural boundary is deliberate: networked acquisition happens only on the build machine; runtime assembly, installation, and first startup consume local payloads.
 
-Authoritative requirements and support boundaries are in `DevTerminal-Offline-Development-Plan.md` and `docs/COMPATIBILITY.md`. Clean, disconnected Ubuntu 22.04/24.04 VM acceptance is still listed as pending; a successful build on Ubuntu 24.04 is not proof of the full support matrix.
+Authoritative requirements and support boundaries are in `docs/plan/DevTerminal-Offline-Development-Plan.md` and `docs/COMPATIBILITY.md`. A successful build on Ubuntu 24.04 is not proof of the full support matrix; use the release evidence recorded in `docs/TEST_REPORT.md`.
 
 ## 2. Architecture and Change Boundaries
 

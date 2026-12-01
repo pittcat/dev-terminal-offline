@@ -31,7 +31,7 @@ done
 for path in zsh/.zshrc zsh/environment.zsh nvim/init.lua nvim/lazy-lock.json fzf/fzf.zsh; do
   [[ -f $CONFIG/$path ]] || die "missing configuration: $CONFIG/$path"
 done
-for name in lazy.nvim nvim-lspconfig nvim-cmp cmp-nvim-lsp cmp-buffer cmp-path nvim-treesitter telescope.nvim plenary.nvim gitsigns.nvim lualine.nvim nvim-autopairs oil.nvim; do
+for name in lazy.nvim nvim-lspconfig nvim-cmp cmp-nvim-lsp cmp-buffer cmp-path nvim-treesitter telescope.nvim plenary.nvim gitsigns.nvim lualine.nvim nvim-autopairs oil.nvim vim-better-default vim-surround which-key.nvim; do
   [[ -d $ROOT/cache/nvim/lazy/$name ]] || die "missing Neovim plugin: $name"
 done
 for name in zsh-autosuggestions zsh-syntax-highlighting zsh-completions powerlevel10k; do

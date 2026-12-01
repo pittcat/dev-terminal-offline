@@ -46,7 +46,7 @@ cat > "$TEST_HOME/probe.lua" <<'LUA'
 local expected = {
   'lazy.nvim', 'nvim-lspconfig', 'nvim-cmp', 'cmp-nvim-lsp', 'cmp-buffer', 'cmp-path',
   'nvim-treesitter', 'telescope.nvim', 'plenary.nvim', 'gitsigns.nvim', 'lualine.nvim',
-  'nvim-autopairs', 'oil.nvim',
+  'nvim-autopairs', 'oil.nvim', 'vim-better-default', 'vim-surround', 'which-key.nvim',
 }
 local plugins = require('lazy.core.config').plugins
 for _, name in ipairs(expected) do
@@ -60,7 +60,20 @@ assert(package.loaded.cmp, 'nvim-cmp not initialized')
 assert(package.loaded.gitsigns, 'gitsigns not initialized')
 assert(package.loaded.lualine, 'lualine not initialized')
 assert(package.loaded['nvim-autopairs'], 'nvim-autopairs not initialized')
+assert(vim.g.loaded_vim_better_default == 1, 'vim-better-default not initialized')
+assert(vim.g.loaded_surround == 1, 'vim-surround not initialized')
+assert(package.loaded['which-key'], 'which-key not initialized')
+assert(vim.fn.exists ':WhichKey' == 2, 'WhichKey command missing')
+assert(vim.fn.maparg('H', 'n') == '^', 'vim-better-default H mapping missing')
+assert(vim.fn.maparg('<leader>q', 'n'):find('diagnostic', 1, true), 'project diagnostic mapping was not restored')
+assert(vim.o.showmode == false and vim.o.scrolloff == 10, 'project display defaults were not restored')
+assert(require('which-key.config').options.icons.mappings == false, 'which-key icon override missing')
 assert(vim.fn.executable 'rg' == 1 and vim.fn.executable 'fd' == 1, 'search runtime missing')
+
+vim.api.nvim_buf_set_lines(0, 0, -1, false, { '"Hello world!"' })
+vim.api.nvim_win_set_cursor(0, { 1, 3 })
+vim.cmd([[normal cs"']])
+assert(vim.api.nvim_buf_get_lines(0, 0, -1, false)[1] == [['Hello world!']], 'vim-surround change probe failed')
 
 local samples = {
   c = 'int main(void) { return 0; }',
@@ -153,4 +166,4 @@ LUA
 run_nvim missing -c "luafile $TEST_HOME/missing.lua"
 [[ ! -e "$TEST_HOME/relocated/cache/nvim/lazy/cmp-path" ]]
 
-printf 'neovim integration tests: 13 plugins, 10 parsers, search, git, relocation, restart and no-network startup passed\n'
+printf 'neovim integration tests: 16 plugins, 10 parsers, search, git, relocation, restart and no-network startup passed\n'

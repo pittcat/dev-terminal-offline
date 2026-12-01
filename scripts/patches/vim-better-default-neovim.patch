@@ -1,0 +1,13 @@
+--- a/plugin/default.vim
++++ b/plugin/default.vim
+@@ -79,7 +79,9 @@
+ 
+ set whichwrap+=<,>,h,l  " Allow backspace and cursor keys to cross line boundaries
+ 
+-set termencoding=utf-8
++if has('+termencoding')
++  set termencoding=utf-8
++endif
+ set fileencoding=utf-8
+ set fileencodings=utf-8,ucs-bom,gb18030,gbk,gb2312,cp936
+ 

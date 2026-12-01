@@ -16,6 +16,7 @@ chmod 1777 /tmp
 mount -o remount,rw /
 
 VERSION=$(cat /usr/local/share/dev-terminal-vm-version)
+PACKAGE_VERSION=$(cat /usr/local/share/dev-terminal-package-version)
 rm -rf /home/test
 mkdir -p /home/test
 chown 1000:1000 /home/test
@@ -27,6 +28,7 @@ setpriv --reuid=1000 --regid=1000 --clear-groups \
   env -i HOME=/home/test USER=test LOGNAME=test \
   PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
   TERM=xterm-256color LC_ALL=C DEV_TERMINAL_NO_STRACE=1 \
+  DEV_TERMINAL_EXPECTED_PACKAGE_VERSION="$PACKAGE_VERSION" \
   http_proxy=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1 \
   HTTP_PROXY=http://127.0.0.1:1 HTTPS_PROXY=http://127.0.0.1:1 \
   /bin/bash --noprofile --norc /src/tests/test_release_guest.sh "$VERSION"

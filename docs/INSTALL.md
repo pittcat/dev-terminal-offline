@@ -10,7 +10,7 @@
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dev-terminal-offline-v1.0.0-linux-x86_64.tar.gz
+tar -xzf dev-terminal-offline-v1.1.0-linux-x86_64.tar.gz
 cd dev-terminal-offline
 ./install.sh
 ```
