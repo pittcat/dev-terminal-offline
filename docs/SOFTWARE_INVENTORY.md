@@ -28,11 +28,37 @@
 - bat：`https://github.com/sharkdp/bat/releases/download/v0.25.0/bat-v0.25.0-x86_64-unknown-linux-musl.tar.gz`
 - zoxide：`https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.8/zoxide-0.9.8-x86_64-unknown-linux-musl.tar.gz`
 
+## Neovim 插件与 Treesitter
+
+- Kickstart.nvim 固定为 `cd7adee3cebd9cc915bbe69db5472b7da479e001`（2026-05-05，最后一个 lazy.nvim 配置修订）。当前上游 main 已改用 `vim.pack`，本项目为保持明确的本地插件路径与禁用自动安装，使用锁定的 lazy 版作为配置基础。
+- lazy.nvim 及 12 个运行插件的仓库、提交和许可证完整记录在 `manifest/plugins.yaml`；`configs/nvim/lazy-lock.json` 与清单一一对应。构建时通过 `git archive` 导出固定提交，插件目录不包含 `.git`，lazy 的 `install.missing`、`checker` 和 `change_detection` 均关闭。
+- `nvim-treesitter` 固定为兼容 Neovim 0.11 的 master 提交 `cf12346a3414fa1b06af75c79faebe7f76df080a`。其 main 分支要求 Neovim 0.12，不适用于本 Runtime。
+- parser 固定修订直接取自上述 nvim-treesitter 的 `lockfile.json`，记录于 `manifest/parsers.yaml`。构建机只使用 C 编译器编译仓库内已生成的 `parser.c` 与扫描器，不需要 npm、tree-sitter CLI 或目标机编译器。
+
+| 语言 | parser 仓库 | 固定提交 |
+| --- | --- | --- |
+| C | `tree-sitter/tree-sitter-c` | `2a265d69a4caf57108a73ad2ed1e6922dd2f998c` |
+| C++ | `tree-sitter/tree-sitter-cpp` | `e5cea0ec884c5c3d2d1e41a741a66ce13da4d945` |
+| Rust | `tree-sitter/tree-sitter-rust` | `e86119bdb4968b9799f6a014ca2401c178d54b5f` |
+| Python | `tree-sitter/tree-sitter-python` | `710796b8b877a970297106e5bbc8e2afa47f86ec` |
+| Bash | `tree-sitter/tree-sitter-bash` | `0c46d792d54c536be5ff7eb18eb95c70fccdb232` |
+| Lua | `MunifTanjim/tree-sitter-lua` | `db16e76558122e834ee214c8dc755b4a3edc82a9` |
+| JSON | `tree-sitter/tree-sitter-json` | `46aa487b3ade14b7b05ef92507fdaa3915a662a3` |
+| YAML | `tree-sitter-grammars/tree-sitter-yaml` | `1805917414a9a8ba2473717fd69447277a175fae` |
+| Markdown / inline | `MDeiml/tree-sitter-markdown` | `413285231ce8fa8b11e7074bbe265b48aa7277f9` |
+
+以上 parser 均为 MIT 许可。编译产物只依赖 Neovim 加载器和系统 C ABI，不随包引入 `libstdc++` 或其他构建机第三方库。
+
+## LSP 支持边界
+
+第一版只提供 `nvim-lspconfig` 配置，不内置语言服务器。仅当目标机已经存在对应可执行文件时才启用 clangd、rust-analyzer、basedpyright/pyright、lua-language-server、bash-language-server 或 cmake-language-server；缺失时不会尝试下载，也不标记为完整 LSP 支持。补全在语言服务器缺失时仍可使用 buffer 与 path 源。
+
 ## 动态依赖审计
 
 | 组件 | ELF / 依赖结论 | 处理归属 |
 | --- | --- | --- |
 | Neovim | `NEEDED`: libm.so.6、libgcc_s.so.1、libc.so.6、ld-linux-x86-64.so.2；最高 GLIBC 2.34 | Ubuntu 22.04 / 24.04 系统基础 ABI；不随包替换 glibc。官方包中的 LuaJIT 与运行数据位于发行目录，不依赖系统 LuaJIT。 |
+| Treesitter parsers | 10 个 x86_64 共享对象；最高 GLIBC 2.14，无 libstdc++ 依赖 | 使用目标系统 C ABI；全部 parser 随包预构建，首次启动不调用编译器。 |
 | fzf | 静态 Go ELF | 无动态依赖。 |
 | gitstatusd | static-pie musl ELF | 无动态依赖，由 Powerlevel10k 通过本地绝对路径加载。 |
 | ripgrep | static-pie musl ELF | 无动态依赖。 |

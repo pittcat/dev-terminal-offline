@@ -1,0 +1,72 @@
+schema_version: 1
+parsers:
+  - name: tree-sitter-c
+    language: c
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-c.git
+    commit: 2a265d69a4caf57108a73ad2ed1e6922dd2f998c
+    location: .
+    license: MIT
+  - name: tree-sitter-cpp
+    language: cpp
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-cpp.git
+    commit: e5cea0ec884c5c3d2d1e41a741a66ce13da4d945
+    location: .
+    license: MIT
+  - name: tree-sitter-rust
+    language: rust
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-rust.git
+    commit: e86119bdb4968b9799f6a014ca2401c178d54b5f
+    location: .
+    license: MIT
+  - name: tree-sitter-python
+    language: python
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-python.git
+    commit: 710796b8b877a970297106e5bbc8e2afa47f86ec
+    location: .
+    license: MIT
+  - name: tree-sitter-bash
+    language: bash
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-bash.git
+    commit: 0c46d792d54c536be5ff7eb18eb95c70fccdb232
+    location: .
+    license: MIT
+  - name: tree-sitter-lua
+    language: lua
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/MunifTanjim/tree-sitter-lua.git
+    commit: db16e76558122e834ee214c8dc755b4a3edc82a9
+    location: .
+    license: MIT
+  - name: tree-sitter-json
+    language: json
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter/tree-sitter-json.git
+    commit: 46aa487b3ade14b7b05ef92507fdaa3915a662a3
+    location: .
+    license: MIT
+  - name: tree-sitter-yaml
+    language: yaml
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/tree-sitter-grammars/tree-sitter-yaml.git
+    commit: 1805917414a9a8ba2473717fd69447277a175fae
+    location: .
+    license: MIT
+  - name: tree-sitter-markdown
+    language: markdown
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/MDeiml/tree-sitter-markdown.git
+    commit: 413285231ce8fa8b11e7074bbe265b48aa7277f9
+    location: tree-sitter-markdown
+    license: MIT
+  - name: tree-sitter-markdown
+    language: markdown_inline
+    version: locked-by-nvim-treesitter-cf12346a
+    repository: https://github.com/MDeiml/tree-sitter-markdown.git
+    commit: 413285231ce8fa8b11e7074bbe265b48aa7277f9
+    location: tree-sitter-markdown-inline
+    license: MIT

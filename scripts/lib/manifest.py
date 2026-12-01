@@ -34,15 +34,17 @@ def load(path, section):
         key, value = stripped.split(":", 1)
         current[key.strip()] = scalar(value)
     required = {"components": {"name", "version", "asset", "url", "sha256", "kind", "prefix", "binary", "license"},
-                "plugins": {"name", "kind", "version", "repository", "commit", "license"}}[section]
+                "plugins": {"name", "kind", "version", "repository", "commit", "license"},
+                "parsers": {"name", "language", "version", "repository", "commit", "location", "license"}}[section]
     names = set()
     for item in items:
         missing = required - item.keys()
         if missing:
             raise ValueError(f"{path}: {item.get('name', '<unnamed>')} missing {sorted(missing)}")
-        if item["name"] in names:
-            raise ValueError(f"{path}: duplicate name {item['name']}")
-        names.add(item["name"])
+        identity = item["name"] if section != "parsers" else item["language"]
+        if identity in names:
+            raise ValueError(f"{path}: duplicate name {identity}")
+        names.add(identity)
         if section == "components":
             if not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
                 raise ValueError(f"{path}: invalid SHA256 for {item['name']}")
@@ -55,7 +57,7 @@ def load(path, section):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("manifest", choices=("components", "plugins"))
+    parser.add_argument("manifest", choices=("components", "plugins", "parsers"))
     parser.add_argument("format", choices=("json", "tsv"))
     parser.add_argument("fields", nargs="*")
     args = parser.parse_args()

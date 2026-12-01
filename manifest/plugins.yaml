@@ -32,9 +32,9 @@ plugins:
     license: MIT
   - name: kickstart.nvim
     kind: nvim-config
-    version: pinned-2026-12-01
+    version: lazy-2026-05-05
     repository: https://github.com/nvim-lua/kickstart.nvim.git
-    commit: 4f379a430c3c7635dffd1f31ace88b34685bf973
+    commit: cd7adee3cebd9cc915bbe69db5472b7da479e001
     license: MIT
   - name: lazy.nvim
     kind: nvim
@@ -74,9 +74,9 @@ plugins:
     license: MIT
   - name: nvim-treesitter
     kind: nvim
-    version: pinned-2026-12-01
+    version: master-2026-03-23
     repository: https://github.com/nvim-treesitter/nvim-treesitter.git
-    commit: d3b72927d068ca6d30a7e2abf2eea660a14414a9
+    commit: cf12346a3414fa1b06af75c79faebe7f76df080a
     license: Apache-2.0
   - name: telescope.nvim
     kind: nvim
