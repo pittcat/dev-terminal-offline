@@ -48,6 +48,7 @@ timeout --signal=TERM --kill-after=10 600 env \
   -append "root=/dev/vda rw console=ttyS0 init=/usr/local/sbin/dev-terminal-vm-init panic=-1" \
   2>&1 | tee "$LOG"
 
-grep -qx 'DEV_TERMINAL_VM_NETLINKS lo' "$LOG"
-grep -qx "DEV_TERMINAL_VM_PASS Ubuntu $VERSION" "$LOG"
+cr=$'\r'
+grep -qE "^DEV_TERMINAL_VM_NETLINKS lo${cr}?$" "$LOG"
+grep -qE "^DEV_TERMINAL_VM_PASS Ubuntu $VERSION${cr}?$" "$LOG"
 printf 'Ubuntu %s passed full release tests in a QEMU guest with no network device\n' "$VERSION"
