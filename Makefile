@@ -1,4 +1,4 @@
-.PHONY: download plugins parsers runtime config build test-runtime test-shell test-nvim test-installer clean
+.PHONY: download plugins parsers runtime config build test-runtime test-shell test-nvim test-installer package verify-package clean
 
 download:
 	./scripts/download.sh
@@ -31,6 +31,13 @@ test-nvim: runtime config
 
 test-installer: runtime config
 	./tests/test_installer.sh
+
+package: build
+	./scripts/build-package.sh
+	./scripts/verify-package.sh
+
+verify-package:
+	./scripts/verify-package.sh
 
 clean:
 	rm -rf build/
