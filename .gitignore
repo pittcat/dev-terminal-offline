@@ -1,0 +1,6 @@
+.cache/
+build/
+dist/
+release/*.tar.gz
+release/SHA256SUMS
+*.log
