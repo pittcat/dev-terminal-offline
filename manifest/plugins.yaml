@@ -1,0 +1,110 @@
+schema_version: 1
+plugins:
+  - name: zsh-autosuggestions
+    kind: zsh
+    version: 0.7.1
+    repository: https://github.com/zsh-users/zsh-autosuggestions.git
+    commit: e52ee8ca55bcc56a17c828767a3f98f22a68d4eb
+    license: MIT
+  - name: zsh-syntax-highlighting
+    kind: zsh
+    version: 0.8.0
+    repository: https://github.com/zsh-users/zsh-syntax-highlighting.git
+    commit: b1379f1ee96b1fe25701c9418c75f81eaabdab56
+    license: BSD-3-Clause
+  - name: zsh-completions
+    kind: zsh
+    version: 0.35.0
+    repository: https://github.com/zsh-users/zsh-completions.git
+    commit: 67921bc12502c1e7b0f156533fbac2cb51f6943d
+    license: Zsh
+  - name: powerlevel10k
+    kind: zsh
+    version: 1.20.0
+    repository: https://github.com/romkatv/powerlevel10k.git
+    commit: ff0311157d6b24fea21aa70699783f362b0f554f
+    license: MIT
+  - name: kickstart.nvim
+    kind: nvim-config
+    version: pinned-2026-12-01
+    repository: https://github.com/nvim-lua/kickstart.nvim.git
+    commit: 4f379a430c3c7635dffd1f31ace88b34685bf973
+    license: MIT
+  - name: lazy.nvim
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/folke/lazy.nvim.git
+    commit: 306a05526ada86a7b30af95c5cc81ffba93fef97
+    license: Apache-2.0
+  - name: nvim-lspconfig
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/neovim/nvim-lspconfig.git
+    commit: 76f4cafc49677a34dc8ad8142b773d78ab4a041e
+    license: Apache-2.0
+  - name: nvim-cmp
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/hrsh7th/nvim-cmp.git
+    commit: fe29aba4117227a6df637bc41e4b4fb4e98864a0
+    license: MIT
+  - name: cmp-nvim-lsp
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/hrsh7th/cmp-nvim-lsp.git
+    commit: cd4ee08a988deb47ac3726f418fb27fe1a95729d
+    license: MIT
+  - name: cmp-buffer
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/hrsh7th/cmp-buffer.git
+    commit: b74fab3656eea9de20a9b8116afa3cfc4ec09657
+    license: MIT
+  - name: cmp-path
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/hrsh7th/cmp-path.git
+    commit: c642487086dbd9a93160e1679a1327be111cbc25
+    license: MIT
+  - name: nvim-treesitter
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/nvim-treesitter/nvim-treesitter.git
+    commit: d3b72927d068ca6d30a7e2abf2eea660a14414a9
+    license: Apache-2.0
+  - name: telescope.nvim
+    kind: nvim
+    version: 0.1.8
+    repository: https://github.com/nvim-telescope/telescope.nvim.git
+    commit: a0bbec21143c7bc5f8bb02e0005fa0b982edc026
+    license: MIT
+  - name: plenary.nvim
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/nvim-lua/plenary.nvim.git
+    commit: 74b06c6c75e4eeb3108ec01852001636d85a932b
+    license: MIT
+  - name: gitsigns.nvim
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/lewis6991/gitsigns.nvim.git
+    commit: 8ea60d7e3a4379bc1700231d4e5c8869175a6967
+    license: MIT
+  - name: lualine.nvim
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/nvim-lualine/lualine.nvim.git
+    commit: 221ce6b2d999187044529f49da6554a92f740a96
+    license: MIT
+  - name: nvim-autopairs
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/windwp/nvim-autopairs.git
+    commit: 3172f40c16563db871a58f20d205c710ad782311
+    license: MIT
+  - name: oil.nvim
+    kind: nvim
+    version: pinned-2026-12-01
+    repository: https://github.com/stevearc/oil.nvim.git
+    commit: d3733d933833a0e59b813ecec99341527adf0c28
+    license: MIT

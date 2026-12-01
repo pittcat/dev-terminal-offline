@@ -4,3 +4,5 @@ dist/
 release/*.tar.gz
 release/SHA256SUMS
 *.log
+__pycache__/
+*.pyc
