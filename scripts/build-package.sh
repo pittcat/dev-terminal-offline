@@ -78,8 +78,13 @@ tar --sort=name --owner=0 --group=0 --numeric-owner -czf "$archive_tmp" \
   -C "$PACKAGE_PARENT" dev-terminal-offline
 mv -f -- "$archive_tmp" "$RELEASE_DIR/$ARCHIVE_NAME"
 cp -- "$ROOT/docs/RELEASE_NOTES.md" "$RELEASE_DIR/release-notes.md"
+release_files=("$ARCHIVE_NAME" release-notes.md)
+if [[ -f $ROOT/docs/TEST_REPORT.md ]]; then
+  cp -- "$ROOT/docs/TEST_REPORT.md" "$RELEASE_DIR/TEST_REPORT.md"
+  release_files+=(TEST_REPORT.md)
+fi
 (
   cd "$RELEASE_DIR"
-  sha256sum "$ARCHIVE_NAME" release-notes.md > SHA256SUMS
+  sha256sum "${release_files[@]}" > SHA256SUMS
 )
 printf 'package created: %s\n' "$RELEASE_DIR/$ARCHIVE_NAME"

@@ -26,7 +26,7 @@ export DEV_TERMINAL_CONFIG="$CONFIG"
 export DEV_TERMINAL_CACHE="$CACHE"
 export TERM=xterm-256color
 export http_proxy=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1
-export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy NO_PROXY='*'
+export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy
 
 mkdir "$TEST_HOME/repository"
 git -C "$TEST_HOME/repository" init --quiet
@@ -59,9 +59,10 @@ probe='
   print -s -- dev-terminal-history-probe
   fc -W "$HISTFILE"
 '
-printf -v zsh_command '%q ' "$RUNTIME/bin/zsh" -dfi -c "$probe"
+printf '%s\n' "$probe" > "$TEST_HOME/probe.zsh"
+printf -v zsh_command '%q ' "$RUNTIME/bin/zsh" -dfi "$TEST_HOME/probe.zsh"
 tracer=()
-if command -v strace >/dev/null 2>&1; then
+if [[ ${DEV_TERMINAL_NO_STRACE:-0} != 1 ]] && command -v strace >/dev/null 2>&1; then
   tracer=(strace -f -e trace=network -o "$TEST_HOME/network.trace")
 fi
 "${tracer[@]}" script -q -e -c "$zsh_command" /dev/null >"$TEST_HOME/pty.out" 2>"$TEST_HOME/pty.err"

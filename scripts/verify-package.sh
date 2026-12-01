@@ -88,7 +88,7 @@ for raw in (package / "SHA256SUMS").read_text().splitlines():
     digest, relative = raw.split("  ", 1)
     assert len(digest) == 64 and relative not in listed
     listed.add(relative)
-actual = {path.relative_to(package).as_posix() for path in package.rglob("*") if path.is_file() and path.name != "SHA256SUMS"}
+actual = {path.relative_to(package).as_posix() for path in package.rglob("*") if path.is_file() and path != package / "SHA256SUMS"}
 assert listed == actual, f"checksum coverage mismatch: missing={sorted(actual-listed)}, stale={sorted(listed-actual)}"
 
 licenses = {path.name for path in (package / "licenses").iterdir() if path.is_file()}

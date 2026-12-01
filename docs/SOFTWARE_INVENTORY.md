@@ -49,6 +49,10 @@
 
 以上 parser 均为 MIT 许可。编译产物只依赖 Neovim 加载器和系统 C ABI，不随包引入 `libstdc++` 或其他构建机第三方库。
 
+## Git 集成边界
+
+Git 不作为安装依赖捆绑。Powerlevel10k 的仓库状态和 Gitsigns 使用目标机已有 Git；缺少 Git 时其他 Zsh、搜索、Neovim 插件与 parser 功能不受影响，也不会触发下载。
+
 ## LSP 支持边界
 
 第一版只提供 `nvim-lspconfig` 配置，不内置语言服务器。仅当目标机已经存在对应可执行文件时才启用 clangd、rust-analyzer、basedpyright/pyright、lua-language-server、bash-language-server 或 cmake-language-server；缺失时不会尝试下载，也不标记为完整 LSP 支持。补全在语言服务器缺失时仍可使用 buffer 与 path 源。

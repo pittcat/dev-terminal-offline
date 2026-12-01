@@ -22,6 +22,7 @@ done
 setup_paths
 CONFIG=${CONFIG:-$CONFIG_ROOT}
 detect_system
+check_payload
 verify_library_dependencies "$ROOT"
 
 for name in zsh nvim fzf rg fd bat zoxide gitstatusd; do

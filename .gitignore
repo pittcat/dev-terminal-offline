@@ -4,6 +4,7 @@ dist/
 release/*.tar.gz
 release/SHA256SUMS
 release/release-notes.md
+release/TEST_REPORT.md
 *.log
 __pycache__/
 *.pyc

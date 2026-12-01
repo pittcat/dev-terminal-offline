@@ -6,6 +6,8 @@
 
 若提示入口冲突，安装器不会覆盖同名普通文件或无关软链接。请自行移动该文件后重试，不要删除未知文件。
 
+若提示 `SHA256 verification failed`，说明发布文件或已安装文件与清单不一致。不要删除校验文件绕过检查，应重新获取完整发布包；外层校验使用发布目录的 `SHA256SUMS`，包内校验由安装器和 `dev-terminal-check` 自动执行。
+
 ## 启动或插件异常
 
 执行 `dev-terminal-check` 和 `devnvim --headless '+checkhealth devterminal' '+qa!'`。插件和 parser 必须位于 `current/cache`；缺失时 lazy 只报告，不会下载。不要运行 `Lazy sync`、`Lazy update` 或 `TSInstall` 来尝试修复离线环境，应重新使用完整发布包升级。

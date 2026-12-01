@@ -23,7 +23,7 @@ detect_system() {
   version_at_least "$glibc" "$MIN_GLIBC_VERSION" || die "glibc $glibc is older than required $MIN_GLIBC_VERSION"
 
   local command_name
-  for command_name in bash tar cp mv ln readlink mkdir chmod rm date tee getconf ldd; do
+  for command_name in bash tar cp mv ln readlink mkdir chmod rm date tee getconf ldd sha256sum; do
     command -v "$command_name" >/dev/null 2>&1 || die "required system command is missing: $command_name"
   done
   info "platform: Ubuntu $VERSION_ID x86_64, glibc $glibc"
@@ -37,6 +37,9 @@ check_payload() {
   for path in install.sh uninstall.sh upgrade.sh check.sh installer/install.sh installer/check.sh; do
     [[ -x "$PACKAGE_ROOT/$path" ]] || die "package script is missing or not executable: $path"
   done
+  if [[ -f $PACKAGE_ROOT/SHA256SUMS ]]; then
+    (cd "$PACKAGE_ROOT" && sha256sum --quiet -c SHA256SUMS) || die 'package SHA256 verification failed'
+  fi
 }
 
 prepare_install_paths() {

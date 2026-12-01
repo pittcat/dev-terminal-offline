@@ -19,7 +19,7 @@ stage_package() {
   local destination=$1 version=$2 path
   mkdir -p "$destination"
   for path in runtime config cache; do cp -a "$ROOT/build/$path" "$destination/"; done
-  for path in installer install.sh uninstall.sh upgrade.sh check.sh; do cp -a "$ROOT/$path" "$destination/"; done
+  for path in installer install.sh uninstall.sh upgrade.sh check.sh README.md; do cp -a "$ROOT/$path" "$destination/"; done
   printf 'DEV_TERMINAL_VERSION=%s\nDEV_TERMINAL_PLATFORM=linux-x86_64\nDEV_TERMINAL_MIN_GLIBC=2.35\nDEV_TERMINAL_SUPPORTED_UBUNTU="22.04 24.04"\n' "${version#v}" > "$destination/versions.env"
 }
 
@@ -30,7 +30,7 @@ export XDG_STATE_HOME="$HOME/.local/state"
 export PATH=/usr/bin:/bin
 export TERM=xterm-256color
 export http_proxy=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1
-export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy NO_PROXY='*'
+export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy
 mkdir -p "$XDG_CONFIG_HOME/nvim" "$HOME/.local/bin"
 printf '# user zsh sentinel\n' > "$HOME/.zshrc"
 printf '# user bash sentinel\n' > "$HOME/.bashrc"
@@ -52,7 +52,7 @@ BIN="$HOME/.local/bin"
 CONFIG="$XDG_CONFIG_HOME/dev-terminal"
 STATE="$XDG_STATE_HOME/dev-terminal"
 [[ $(readlink "$OPT/current") == v1.0.0 ]]
-[[ -f $OPT/v1.0.0/.dev-terminal-version && -d $OPT/v1.0.0/cache/nvim/lazy ]]
+[[ -f $OPT/v1.0.0/.dev-terminal-version && -f $OPT/v1.0.0/README.md && -d $OPT/v1.0.0/cache/nvim/lazy ]]
 [[ -f $CONFIG/nvim/init.lua && -f $CONFIG/zsh/.zshrc && -f $STATE/install-manifest.json ]]
 python3 - "$STATE/install-manifest.json" <<'PY'
 import json, sys

@@ -9,6 +9,8 @@
 
 Zsh 中 `Ctrl+R` 搜索历史，`Ctrl+T` 搜索文件，`Alt+C` 跳转目录，`Ctrl+G` 搜索 Git 文件。历史保存在 `~/.local/state/dev-terminal/zsh/history`。
 
+Git 状态与 Gitsigns 使用目标机已有 Git；没有 Git 时其他 Shell 和 Neovim 功能仍可使用。
+
 Neovim 以空格为 Leader：`Space ff` 查找文件，`Space fg` 全文搜索，`Space fb` 查找 buffer，`Space fh` 搜索帮助，`Space e` 或 `-` 打开 Oil。`:checkhealth devterminal` 检查本地插件和 parser。
 
 C、C++、Rust、Python、Bash、Lua、JSON、YAML、Markdown 与 Markdown inline parser 已预编译。插件更新、缺失自动安装和 Treesitter 自动安装均关闭。

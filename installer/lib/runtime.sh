@@ -1,7 +1,7 @@
 copy_payload() {
   local destination=$1 path
   mkdir -p "$destination"
-  for path in runtime config cache installer install.sh uninstall.sh upgrade.sh check.sh versions.env; do
+  for path in runtime config cache installer install.sh uninstall.sh upgrade.sh check.sh versions.env README.md; do
     cp -a "$PACKAGE_ROOT/$path" "$destination/"
   done
   for path in manifest.json SHA256SUMS licenses docs; do

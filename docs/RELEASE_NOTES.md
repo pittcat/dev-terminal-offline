@@ -27,4 +27,4 @@ cd dev-terminal-offline
 
 最低 glibc 为 2.35，不替换目标机 glibc、ld-linux 或其他系统 ABI 库。用户原有 `~/.zshrc`、`~/.bashrc` 和 `~/.config/nvim` 不会被覆盖。
 
-第一版不内置 LSP 服务器；仅使用目标机已经安装的语言服务器，缺失时不会尝试下载。Nerd Font 属于可选的本地终端客户端配置。
+第一版不内置 LSP 服务器；仅使用目标机已经安装的语言服务器，缺失时不会尝试下载。Git 状态与 Gitsigns 使用目标机已有 Git，其他功能不依赖 Git。Nerd Font 属于可选的本地终端客户端配置。

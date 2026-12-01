@@ -2,7 +2,7 @@
 
 ## 环境要求
 
-仅支持 Ubuntu 22.04 / 24.04 x86_64，最低 glibc 2.35。需要普通用户可写的 `$HOME`，以及系统自带的 bash、tar、terminfo、libtinfo6 和 libcap2。不需要 sudo、apt、Python、Git、编译器或网络。
+仅支持 Ubuntu 22.04 / 24.04 x86_64，最低 glibc 2.35。需要普通用户可写的 `$HOME`，以及系统自带的 bash、tar、sha256sum、terminfo、libtinfo6 和 libcap2。不需要 sudo、apt、Python、Git、编译器或网络。只有 Powerlevel10k 与 Gitsigns 的 Git 状态集成功能需要目标机已有 Git，缺少 Git 不影响其他功能。
 
 ## 安装
 
@@ -15,7 +15,7 @@ cd dev-terminal-offline
 ./install.sh
 ```
 
-安装器先在临时版本目录验证全部内容，再原子切换 `~/.local/opt/dev-terminal/current`。配置部署到 `~/.config/dev-terminal`，不会读取或覆盖 `~/.zshrc`、`~/.bashrc`、`~/.config/nvim`，也不会修改默认登录 Shell。
+安装器和 `dev-terminal-check` 会逐文件验证包内 `SHA256SUMS`，任何已登记文件损坏都会拒绝继续。安装器先在临时版本目录验证全部内容，再原子切换 `~/.local/opt/dev-terminal/current`。配置部署到 `~/.config/dev-terminal`，不会读取或覆盖 `~/.zshrc`、`~/.bashrc`、`~/.config/nvim`，也不会修改默认登录 Shell。
 
 将 `~/.local/bin` 加入用户自己的 PATH 后即可使用四个入口。安装记录位于 `~/.local/state/dev-terminal/install-manifest.json`，日志位于其 `logs/` 子目录。
 

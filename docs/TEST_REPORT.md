@@ -1,0 +1,52 @@
+# DevTerminal Offline v1.0.0 验收报告
+
+- 验收日期：2026-12-01
+- 验收对象：`dev-terminal-offline-v1.0.0-linux-x86_64.tar.gz`
+- 目标平台：Ubuntu 22.04 / 24.04 x86_64，最低 glibc 2.35
+- 结论：发布文件、宿主机回归、两个 Ubuntu rootfs 及两个无网卡 QEMU 访客的完整验收均通过。
+
+## 验收环境
+
+- 宿主机：Ubuntu 24.04 x86_64，glibc 2.39。
+- Ubuntu Base：22.04.5（glibc 2.35）与 24.04.5（glibc 2.39）。
+- QEMU：8.2.2；两个访客共同使用宿主机提供的 7.0.0-43-generic 内核，通过 `-nic none` 启动，访客接口清单只有 `lo`。
+- 安装与测试身份：UID 1000 普通用户，无 sudo，不修改系统目录或默认登录 Shell。
+- 联网只用于 `prepare-ubuntu` / `prepare-qemu` 准备测试资产；发布包安装、首次启动、功能与生命周期验收不下载内容。
+
+## 命令与结果
+
+| 命令 | 验证范围 | 实际结果 | 状态 |
+| --- | --- | --- | --- |
+| `make test-runtime` | 固定版本 Runtime 与动态依赖 | 7/7 组件通过，45 个 ELF、84 条动态链接分类检查通过 | 通过 |
+| `make test-shell` | Zsh 插件、提示符、fzf 绑定、模块与历史 | 全部断言通过 | 通过 |
+| `make test-nvim` | 首次/再次启动、13 个插件、10 个 parser、搜索、Git、迁移与无网络启动 | 全部断言通过，未发现 IP 网络系统调用 | 通过 |
+| `make test-installer` | 安装、幂等、入口、升级、回滚、卸载、冲突与无网络 | 全部断言通过 | 通过 |
+| `./scripts/verify-package.sh` | 外层摘要、压缩包安全、权限、许可证、manifest、包内逐文件摘要 | 全部检查通过 | 通过 |
+| `./tests/test_ubuntu.sh 22.04` | Ubuntu 22.04 rootfs 完整发布验收 | 不可达代理约束下全部断言及成功标记通过 | 通过 |
+| `./tests/test_ubuntu.sh 24.04` | Ubuntu 24.04 rootfs 完整发布验收 | 不可达代理约束下全部断言及成功标记通过 | 通过 |
+| `./tests/test_qemu.sh 22.04` | 无网卡 Ubuntu 22.04 虚拟机完整发布验收 | 仅 `lo`，全部断言、成功标记及正常断电通过 | 通过 |
+| `./tests/test_qemu.sh 24.04` | 无网卡 Ubuntu 24.04 虚拟机完整发布验收 | 仅 `lo`，全部断言、成功标记及正常断电通过 | 通过 |
+
+QEMU 日志保存在 `build/test-results/qemu-ubuntu-22.04.log` 与 `build/test-results/qemu-ubuntu-24.04.log`；rootfs 日志保存在同目录的 `ubuntu-22.04.log` 与 `ubuntu-24.04.log`。
+
+## 最终验收项
+
+| 验收项 | 证据 | 状态 |
+| --- | --- | --- |
+| Ubuntu 22.04 安装成功 | 无网卡 QEMU 全新安装、健康检查与重装通过 | 通过 |
+| Ubuntu 24.04 安装成功 | 无网卡 QEMU 全新安装、健康检查与重装通过 | 通过 |
+| 完全离线安装成功 | 两个 QEMU 访客均无网卡、无外部路由，发布包安装成功 | 通过 |
+| 完全离线首次启动成功 | 两个 QEMU 访客的 Zsh 与 Neovim 首次/再次启动探针通过 | 通过 |
+| Zsh、fzf、Neovim 基础功能正常 | 插件、提示符、快捷键绑定、搜索、历史与 headless Neovim 探针通过 | 通过 |
+| Neovim 插件全部预装 | 13 个运行插件和 10 个 parser 在两个访客中通过 | 通过 |
+| 不覆盖用户原有配置 | Bash、Zsh、Neovim sentinel 在安装、升级、卸载和重装前后摘要一致 | 通过 |
+| 安装和卸载可重复执行 | 重复安装、卸载后重装及历史保留断言通过 | 通过 |
+| 失败能够恢复 | 安装中断、升级中断、损坏升级均保留或恢复旧 `current` 与配置 | 通过 |
+| 文件完整性检查 | 外层与包内 SHA256 通过；损坏包和已安装文件损坏均被拒绝 | 通过 |
+
+## 证据边界
+
+- QEMU 验证的是两个 Ubuntu 用户态在完全断网虚拟机中的兼容性；两个访客使用同一测试内核，不声称验证各自发行版默认内核或物理硬件。
+- proot rootfs 的不可达代理测试不作为系统调用级网络审计；完全断网结论来自无网卡 QEMU 验收。宿主机原生 Zsh、Neovim 和安装器测试另以 `strace` 检查无 IP 网络调用。
+- 第一版不内置 LSP 服务器，本报告不将 LSP 连接标记为已验证。Git 状态与 Gitsigns 使用测试环境已有 Git，其他功能不依赖 Git。
+- SHA256 与逐文件清单提供完整性校验，不等同于上游发布者签名或供应链认证。

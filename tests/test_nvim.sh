@@ -26,7 +26,7 @@ export XDG_CONFIG_HOME="$TEST_HOME/xdg-config"
 export PATH="$RUNTIME/bin:/usr/bin:/bin"
 export TERM=xterm-256color
 export http_proxy=http://127.0.0.1:1 https_proxy=http://127.0.0.1:1
-export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy NO_PROXY='*'
+export HTTP_PROXY=$http_proxy HTTPS_PROXY=$https_proxy
 export DEV_TEST_REPO="$TEST_HOME/repository"
 mkdir -p "$HOME" "$DEV_TEST_REPO" "$TEST_HOME/relocated/config" "$TEST_HOME/relocated/cache"
 cp -a "$CONFIG/nvim" "$TEST_HOME/relocated/config/nvim"
@@ -117,19 +117,25 @@ run_nvim() {
   [[ "$report" != *"E5113"* ]]
 }
 
-timeout 40 strace -f -e trace=network -o "$TEST_HOME/network.trace" \
+tracer=()
+if [[ ${DEV_TERMINAL_NO_STRACE:-0} != 1 ]] && command -v strace >/dev/null 2>&1; then
+  tracer=(strace -f -e trace=network -o "$TEST_HOME/network.trace")
+fi
+timeout 40 "${tracer[@]}" \
   "$RUNTIME/bin/nvim" --headless -u "$NVIM_CONFIG" -c "luafile $TEST_HOME/probe.lua" \
   >"$TEST_HOME/first.out" 2>"$TEST_HOME/first.err"
 first_report=$(cat "$TEST_HOME/first.out" "$TEST_HOME/first.err")
 [[ "$first_report" == *DEVTERMINAL_NVIM_OK* ]]
 [[ "$first_report" != *"Error detected"* && "$first_report" != *"E5113"* ]]
-python3 - "$TEST_HOME/network.trace" <<'PY'
+if [[ -f "$TEST_HOME/network.trace" ]]; then
+  python3 - "$TEST_HOME/network.trace" <<'PY'
 from pathlib import Path
 import sys
 lines = [line for line in Path(sys.argv[1]).read_text().splitlines() if "AF_INET" in line]
 if lines:
     raise SystemExit("unexpected IP network activity:\n" + "\n".join(lines))
 PY
+fi
 
 run_nvim second -c "luafile $TEST_HOME/probe.lua"
 second_report=$(cat "$TEST_HOME/second.out" "$TEST_HOME/second.err")

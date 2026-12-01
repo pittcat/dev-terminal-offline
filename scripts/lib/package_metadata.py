@@ -48,7 +48,8 @@ def write_manifest(root, output):
         "plugins": plugins,
         "parsers": parsers,
         "dependencies": {
-            "system": ["bash", "tar", "glibc", "ld-linux", "terminfo", "libtinfo6", "libcap2"],
+            "system": ["bash", "tar", "sha256sum", "glibc", "ld-linux", "terminfo", "libtinfo6", "libcap2"],
+            "optional_system": ["git"],
             "bundled_lsp_servers": [],
             "configured_lsp_servers": ["clangd", "rust-analyzer", "basedpyright", "pyright", "lua-language-server", "bash-language-server", "cmake-language-server"],
         },

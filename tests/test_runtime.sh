@@ -16,7 +16,6 @@ HOME=$(mktemp -d)
 trap 'rm -rf -- "$HOME"' EXIT
 export HOME
 export PATH=/usr/bin:/bin
-export NO_PROXY='*'
 
 "$RUNTIME/bin/zsh" -f -c '[[ $ZSH_VERSION == 5.8.1 ]]'
 "$RUNTIME/bin/nvim" --headless -u NONE '+lua assert(vim.fn.has("nvim-0.11") == 1)' '+qa!'

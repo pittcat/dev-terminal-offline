@@ -1,4 +1,4 @@
-.PHONY: download plugins parsers runtime config build test-runtime test-shell test-nvim test-installer package verify-package clean
+.PHONY: download plugins parsers runtime config build test-runtime test-shell test-nvim test-installer package verify-package prepare-ubuntu test-ubuntu prepare-qemu test-qemu test-release clean
 
 download:
 	./scripts/download.sh
@@ -38,6 +38,22 @@ package: build
 
 verify-package:
 	./scripts/verify-package.sh
+
+prepare-ubuntu:
+	./tests/prepare_ubuntu.sh
+
+test-ubuntu: package
+	./tests/test_ubuntu.sh 22.04
+	./tests/test_ubuntu.sh 24.04
+
+prepare-qemu:
+	./tests/prepare_qemu.sh
+
+test-qemu: package
+	./tests/test_qemu.sh 22.04
+	./tests/test_qemu.sh 24.04
+
+test-release: test-runtime test-shell test-nvim test-installer test-ubuntu test-qemu
 
 clean:
 	rm -rf build/
